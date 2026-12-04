@@ -554,7 +554,7 @@ extraFileMappings:
         <param label="Processors" name="processors" type="integer" min="1" max="64" value="" optional="true" help="Number of processing cores, 'ppn' value (1-64). Leave blank to use default value." />
         <param label="GPUs" name="gpus" type="boolean" value="false" help="Request a VM with a single L4 GPU." />
         <param label="Memory" name="mem" type="integer" min="1" max="1024" value="" optional="true" help="Memory size in gigabytes, 'pmem' value (1-1024). Leave blank to use default value." />
-        <param label="Wall Time" name="walltime" type="text" value="" optional="true" help="Maximum run time, e.g. 90m, 24h or 2d. Leave blank for the default (24h).">
+        <param label="Wall Time" name="walltime" type="text" value="" help="Maximum run time, e.g. 90m, 24h or 2d. Leave blank for the default (24h).">
           <validator type="regex" message="Use a number with a unit suffix: s, m, h or d (e.g. 24h)">^\s*([0-9]+(\.[0-9]+)?\s*[smhd])?\s*$</validator>
         </param>
       </parameters>
