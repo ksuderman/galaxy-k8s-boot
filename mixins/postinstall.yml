@@ -8,11 +8,13 @@ postInstallJob:
     workflows:
       - "https://raw.githubusercontent.com/galaxyproject/iwc/main/workflows/transcriptomics/rnaseq-pe/rnaseq-pe.ga"
       - "https://benchmarking-inputs.s3.amazonaws.com/Variant/Galaxy-Workflow-Variant_analysis_on_WGS_PE_data.ga"
+      - "https://benchmarking-inputs.s3.us-east-1.amazonaws.com/ILLung/Galaxy-Workflow-IL_Lung.ga"
     
     # History imports (exported Galaxy histories)
     histories:
       - "https://benchmarking-inputs.s3.amazonaws.com/ERR3485802/Galaxy-History-VC-Test-Data.tar.gz"
       - "https://benchmarking-inputs.s3.amazonaws.com/RNASeq/Galaxy-History-SRR24043307-downsampled-20.tar.gz"
+      - "https://benchmarking-inputs.s3.us-east-1.amazonaws.com/ILLung/ILLungyoungvsold.tar.gz"
     
     # Organized dataset imports (creates named histories)
     datasets:
