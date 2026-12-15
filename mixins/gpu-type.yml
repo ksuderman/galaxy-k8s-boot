@@ -1,9 +1,9 @@
-# Test image for the GCP Batch runner's gpu_type option (Galaxy branch
-# gcp-batch-gpu-type on github.com/ksuderman/galaxy). Images without that option
-# fail to load the gcp_batch runner when gpu_type is set, so keep the two together.
+# Test image for the GCP Batch runner's gpu_type and provisioning_model options (Galaxy
+# branch gcp-batch-provisioning-model on github.com/ksuderman/galaxy). Images without
+# those options fail to load the gcp_batch runner when they are set, so keep them together.
 image:
   repository: ksuderman/galaxy-gpu
-  tag: "gpu-type-596e71b45d"
+  tag: "provisioning-a7ddef0fc9"
 
 configs:
   job_conf.yml:
@@ -11,4 +11,7 @@ configs:
       gcp_batch:
         # GPU given to Batch jobs that request one: t4, l4 or a100 (40 GB).
         # us-central1 has all three; us-east4 has no 40 GB A100s.
-        gpu_type: t4
+        gpu_type: l4
+        # standard, spot or flex_start. With flex_start, GPU jobs wait in the Batch queue
+        # until a GPU is available; CPU jobs still get standard VMs.
+        provisioning_model: flex_start
