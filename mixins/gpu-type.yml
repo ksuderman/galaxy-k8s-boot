@@ -1,0 +1,14 @@
+# Test image for the GCP Batch runner's gpu_type option (Galaxy branch
+# gcp-batch-gpu-type on github.com/ksuderman/galaxy). Images without that option
+# fail to load the gcp_batch runner when gpu_type is set, so keep the two together.
+image:
+  repository: ksuderman/galaxy-gpu
+  tag: "gpu-type-596e71b45d"
+
+configs:
+  job_conf.yml:
+    runners:
+      gcp_batch:
+        # GPU given to Batch jobs that request one: t4, l4 or a100 (40 GB).
+        # us-central1 has all three; us-east4 has no 40 GB A100s.
+        gpu_type: t4
