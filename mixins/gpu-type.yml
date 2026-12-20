@@ -1,17 +1,56 @@
-# Test image for the GCP Batch runner's gpu_type and provisioning_model options (Galaxy
-# branch gcp-batch-provisioning-model on github.com/ksuderman/galaxy). Images without
-# those options fail to load the gcp_batch runner when they are set, so keep them together.
+# Test image for choosing the GCP Batch GPU type from the Admin panel (Galaxy branch
+# gcp-batch-admin-gpu-type on github.com/ksuderman/galaxy). It also has the runner's
+# gpu_type and provisioning_model options. Images without those options fail to load the
+# gcp_batch runner when they are set, so keep the image and the settings together.
+#
+# Usage: bin/launch_vm.sh ... --values values/values.yml --values mixins/gpu-type.yml
 image:
   repository: ksuderman/galaxy-gpu
-  tag: "provisioning-a7ddef0fc9"
+  tag: "admin-gpu-type-20261220"
 
 configs:
+  galaxy.yml:
+    galaxy:
+      # config/plugins/admin ships only a .sample in the image; the custom dir is
+      # written by the extraFileMappings entry below.
+      admin_extensions_dir: "config/plugins/admin,/galaxy/server/config/plugins/admin-custom"
+      # Where Galaxy writes the values saved from the Admin panel. The web pod writes
+      # it and the job handler pods read it for every job, so it must be on the shared
+      # volume. config/mutable is the config directory of the Galaxy PVC.
+      admin_settings_file: /galaxy/server/config/mutable/admin_settings.yml
   job_conf.yml:
     runners:
       gcp_batch:
-        # GPU given to Batch jobs that request one: t4, l4 or a100 (40 GB).
+        # GPU given to Batch jobs that request one: t4, l4 or a100 (40 GB). This is
+        # the value the Admin panel shows as "Configured value" and the one used
+        # when the administrator has not chosen another.
         # us-central1 has all three; us-east4 has no 40 GB A100s.
+        # Do not set gpu_type on a destination (TPV included): in this image a
+        # destination value outranks the Admin panel choice.
         gpu_type: l4
         # standard, spot or flex_start. With flex_start, GPU jobs wait in the Batch queue
         # until a GPU is available; CPU jobs still get standard VMs.
         provisioning_model: flex_start
+
+# Admin panel extension: adds a "GCP Batch" entry under an "AnVIL" section. Galaxy
+# loads every <admin_extensions_dir>/<id>/config.yml at startup. Only galaxy-web
+# needs the file, because it serves the form. The job handlers read the saved value
+# straight from admin_settings_file. Another values file can add its own section by
+# mapping another admin-custom/<id>/config.yml; Helm merges these maps across -f files.
+extraFileMappings:
+  /galaxy/server/config/plugins/admin-custom/anvil/config.yml:
+    useSecret: false
+    applyToWeb: true
+    applyToJob: false
+    applyToWorkflow: false
+    applyToSetupJob: false
+    applyToNginx: false
+    tpl: false
+    content: |
+      id: anvil
+      section: AnVIL
+      items:
+        - id: gcp_batch
+          type: settings
+          title: GCP Batch
+          provider: galaxy.jobs.runners.util.gcp_batch.admin_settings:ADMIN_SETTINGS
