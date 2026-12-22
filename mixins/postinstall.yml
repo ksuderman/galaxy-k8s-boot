@@ -12,9 +12,12 @@ postInstallJob:
     
     # History imports (exported Galaxy histories)
     histories:
-      - "https://benchmarking-inputs.s3.amazonaws.com/ERR3485802/Galaxy-History-VC-Test-Data.tar.gz"
-      - "https://benchmarking-inputs.s3.amazonaws.com/RNASeq/Galaxy-History-SRR24043307-downsampled-20.tar.gz"
-      - "https://benchmarking-inputs.s3.us-east-1.amazonaws.com/ILLung/ILLungyoungvsold.tar.gz"
+      - name: "VC Test Data"
+        "https://benchmarking-inputs.s3.amazonaws.com/ERR3485802/Galaxy-History-VC-Test-Data.tar.gz"
+      - name: "SRR24043307  downsampled 80"
+        url: "https://benchmarking-inputs.s3.amazonaws.com/RNASeq/Galaxy-History-SRR24043307-downsampled-20.tar.gz"
+      - name: "Lung Data"
+        url: "https://benchmarking-inputs.s3.us-east-1.amazonaws.com/ILLung/ILLungyoungvsold.tar.gz"
     
     # Organized dataset imports (creates named histories)
     datasets:
