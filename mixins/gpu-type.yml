@@ -6,7 +6,7 @@
 # Usage: bin/launch_vm.sh ... --values values/values.yml --values mixins/gpu-type.yml
 image:
   repository: ksuderman/galaxy-gpu
-  tag: "admin-gpu-type-20261220"
+  tag: "admin-gpu-type-20261222-2"
 
 configs:
   galaxy.yml:
@@ -25,8 +25,8 @@ configs:
         # the value the Admin panel shows as "Configured value" and the one used
         # when the administrator has not chosen another.
         # us-central1 has all three; us-east4 has no 40 GB A100s.
-        # Do not set gpu_type on a destination (TPV included): in this image a
-        # destination value outranks the Admin panel choice.
+        # The Admin panel choice outranks gpu_type here and on a destination (TPV
+        # included).
         gpu_type: l4
         # standard, spot or flex_start. With flex_start, GPU jobs wait in the Batch queue
         # until a GPU is available; CPU jobs still get standard VMs.
@@ -35,7 +35,9 @@ configs:
 # Admin panel extension: adds a "GCP Batch" entry under an "AnVIL" section. Galaxy
 # loads every <admin_extensions_dir>/<id>/config.yml at startup. Only galaxy-web
 # needs the file, because it serves the form. The job handlers read the saved value
-# straight from admin_settings_file. Another values file can add its own section by
+# straight from admin_settings_file. "settings: gcp_batch" is a name from the settings
+# registry; the one shipped in the image lists gcp_batch, so no
+# admin_settings_registry_file is set here. Another values file can add its own section by
 # mapping another admin-custom/<id>/config.yml; Helm merges these maps across -f files.
 extraFileMappings:
   /galaxy/server/config/plugins/admin-custom/anvil/config.yml:
@@ -53,4 +55,14 @@ extraFileMappings:
         - id: gcp_batch
           type: settings
           title: GCP Batch
-          provider: galaxy.jobs.runners.util.gcp_batch.admin_settings:ADMIN_SETTINGS
+          settings: gcp_batch
+        - id: rainstone
+          type: link
+          title: Rainstone
+          url: /costs
+          target: new_tab
+        - id: monitor
+          type: link
+          title: Cluster Monitor
+          url: /monitor
+          target: iframe
