@@ -1,6 +1,6 @@
 postInstallJob:
   enabled: true
-  #image: quay.io/galaxyproject/abm:2.15.0
+  image: quay.io/galaxyproject/abm:2.15.0
   galaxyUser: "admin@galaxyproject.org"
   bootstrapConfig: |
     version: 1
